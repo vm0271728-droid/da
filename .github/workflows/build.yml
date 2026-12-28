@@ -15,6 +15,9 @@ jobs:
       - name: Unzip mod archive
         run: unzip -o GoreDeath_fixed.zip
 
+      - name: Install Geode binaries for Android64
+        run: geode sdk install-binaries -p android64
+
       - name: Build Geode Mod
         uses: geode-sdk/build-geode-mod@main
         with:
@@ -33,4 +36,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: GoreDeath-Android64-ZIP
-          path: GoreDeath-Android64.zip 
+          path: GoreDeath-Android64.zip
