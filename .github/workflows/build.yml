@@ -30,7 +30,7 @@ jobs:
       - name: Collect .geode into ZIP
         run: |
           mkdir -p out
-          find . -name "*.geode" -type f -exec cp {} out/ \\
+          find . -name "*.geode" -type f -exec cp {} out/ \;
           ls -la out
           cd out
           zip -r ../GoreDeath-Android64.zip .
