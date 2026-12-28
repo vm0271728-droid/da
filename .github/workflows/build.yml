@@ -15,6 +15,9 @@ jobs:
       - name: Unzip mod archive
         run: unzip -o GoreDeath_fixed.zip
 
+      - name: Normalize source timestamps
+        run: find . -type f -not -path './.git/*' -exec touch {} +
+
       - name: Install Geode binaries for Android64
         run: geode sdk install-binaries -p android64
 
@@ -27,7 +30,7 @@ jobs:
       - name: Collect .geode into ZIP
         run: |
           mkdir -p out
-          find . -name "*.geode" -type f -exec cp {} out/ \;
+          find . -name "*.geode" -type f -exec cp {} out/ \\
           ls -la out
           cd out
           zip -r ../GoreDeath-Android64.zip .
