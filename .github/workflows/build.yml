@@ -18,9 +18,6 @@ jobs:
       - name: Normalize source timestamps
         run: find . -type f -not -path './.git/*' -exec touch {} +
 
-      - name: Install Geode binaries for Android64
-        run: geode sdk install-binaries -p android64
-
       - name: Build Geode Mod
         uses: geode-sdk/build-geode-mod@main
         with:
